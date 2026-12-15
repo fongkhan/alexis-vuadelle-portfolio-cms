@@ -127,7 +127,9 @@ export default buildConfig({
           ? `${doc.title} | Alexis Vuadelle`
           : 'Alexis Vuadelle | Portfolio',
       generateDescription: ({ doc }) =>
-        doc?.description ||
+        doc?.summary ||
+        doc?.heroDescription ||
+        doc?.subtitle ||
         'Portfolio of Alexis Vuadelle, Developer based in France.',
       generateImage: ({ doc }) => doc?.featuredImage || null,
       generateURL: ({ doc, collectionSlug }) => {

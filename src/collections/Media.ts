@@ -5,11 +5,25 @@ export const Media: CollectionConfig = {
   access: {
     read: () => true,
   },
+  hooks: {
+    // Alt optionnel à l'upload : déduit du nom de fichier si laissé vide
+    beforeChange: [
+      ({ data }) => {
+        if (!data.alt && data.filename) {
+          data.alt = String(data.filename)
+            .replace(/\.[^.]+$/, '')
+            .replace(/[-_]+/g, ' ')
+            .trim()
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     {
       name: 'alt',
       type: 'text',
-      required: true,
+      admin: { description: 'Texte alternatif. Déduit du nom de fichier si vide.' },
     },
   ],
   upload: {

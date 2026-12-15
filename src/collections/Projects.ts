@@ -1,98 +1,162 @@
 import type { CollectionConfig } from 'payload'
 import { triggerWebhook } from '../hooks/triggerWebhook'
 
+/** "Été 2024 – Café" -> "ete-2024-cafe" (accents normalisés, pas de tirets en bord) */
+export const slugify = (input: string): string =>
+  input
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '')
+
+const isMission = (data: Record<string, unknown> | undefined) => data?.type === 'mission'
+
 export const Projects: CollectionConfig = {
   slug: 'projects',
+  labels: {
+    singular: 'Projet / Mission',
+    plural: 'Projets & Missions',
+  },
   admin: {
     useAsTitle: 'title',
+    defaultColumns: ['title', 'type', 'client', 'order', 'updatedAt'],
+    listSearchableFields: ['title', 'client', 'summary'],
+    description:
+      'Seul le titre est obligatoire. Astuce : utilisez « Dupliquer » sur un projet existant pour aller plus vite.',
   },
   defaultSort: 'order',
   access: {
     read: () => true,
   },
   hooks: {
+    beforeChange: [
+      // Nouveau projet sans ordre -> placé automatiquement en dernier
+      async ({ data, operation, req }) => {
+        if (operation !== 'create' || (data.order != null && data.order !== 0)) return data
+        const { docs } = await req.payload.find({
+          collection: 'projects',
+          sort: '-order',
+          limit: 1,
+          depth: 0,
+          req,
+        })
+        return { ...data, order: (docs[0]?.order ?? 0) + 1 }
+      },
+    ],
     afterChange: [triggerWebhook],
     afterDelete: [triggerWebhook],
   },
   fields: [
+    // ---- Sidebar ----
+    {
+      name: 'type',
+      type: 'select',
+      required: true,
+      defaultValue: 'project',
+      options: [
+        { label: 'Projet', value: 'project' },
+        { label: 'Mission (client / pro)', value: 'mission' },
+      ],
+      admin: { position: 'sidebar' },
+    },
     {
       name: 'order',
       type: 'number',
-      defaultValue: 0,
       admin: {
         position: 'sidebar',
-        description: 'Lower numbers appear first (e.g., 1, 2, 3...)',
+        description: 'Ordre d’affichage (1 = en premier). Laissez vide : ajouté à la fin.',
       },
     },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Généré depuis le titre si vide.',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => (value ? slugify(value) : data?.title ? slugify(data.title) : value),
+        ],
+      },
+    },
+
+    // ---- Main ----
     {
       name: 'title',
       type: 'text',
       required: true,
     },
     {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      admin: {
-        position: 'sidebar',
-      },
-      hooks: {
-        beforeValidate: [
-          ({ value, data }) => {
-            if (value) return value
-            if (data?.title) {
-              return data.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-            }
-            return ''
-          },
-        ],
-      },
-    },
-    {
-      name: 'featuredImage',
-      type: 'upload',
-      relationTo: 'media',
-      required: false,
-    },
-    {
-      name: 'imageDisplayMode',
-      type: 'select',
-      options: [
-        { label: 'Cover (Remplir la zone, peut couper l\'image)', value: 'cover' },
-        { label: 'Contain (Afficher l\'image entière)', value: 'contain' },
-      ],
-      defaultValue: 'cover',
-      admin: {
-        description: 'Comment l\'image doit s\'afficher dans la carte du projet',
-      },
-    },
-    {
-      name: 'techStack',
-      type: 'array',
+      type: 'row',
+      admin: { condition: (data) => isMission(data) },
       fields: [
+        { name: 'client', type: 'text', admin: { width: '50%' } },
         {
-          name: 'technology',
+          name: 'period',
+          label: 'Période',
           type: 'text',
+          admin: { width: '50%', placeholder: 'ex : 2023 – 2024' },
         },
       ],
     },
     {
-      name: 'githubUrl',
-      type: 'text',
+      name: 'summary',
+      label: 'Résumé court',
+      type: 'textarea',
+      maxLength: 200,
       admin: {
-        position: 'sidebar',
+        description: '1-2 phrases affichées sur la carte et utilisées pour le SEO.',
       },
     },
     {
-      name: 'liveUrl',
-      type: 'text',
-      admin: {
-        position: 'sidebar',
-      },
+      name: 'techStack',
+      label: 'Technologies',
+      type: 'array',
+      labels: { singular: 'Technologie', plural: 'Technologies' },
+      fields: [{ name: 'technology', type: 'text', required: true }],
     },
     {
-      name: 'content',
-      type: 'richText',
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Contenu',
+          fields: [{ name: 'content', type: 'richText' }],
+        },
+        {
+          label: 'Image & liens',
+          fields: [
+            {
+              name: 'featuredImage',
+              type: 'upload',
+              relationTo: 'media',
+            },
+            {
+              name: 'imageDisplayMode',
+              type: 'select',
+              options: [
+                { label: 'Cover (remplit la zone, peut rogner)', value: 'cover' },
+                { label: 'Contain (image entière)', value: 'contain' },
+              ],
+              defaultValue: 'cover',
+              admin: {
+                condition: (data) => Boolean(data?.featuredImage),
+              },
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'liveUrl', type: 'text', admin: { width: '50%' } },
+                { name: 'githubUrl', type: 'text', admin: { width: '50%' } },
+              ],
+            },
+          ],
+        },
+      ],
     },
   ],
 }
