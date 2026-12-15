@@ -41,14 +41,22 @@ function triggerLocalBuildScriptFallback(): boolean {
 }
 
 async function executeWebhook(): Promise<void> {
-  const secretToken = process.env.WEBHOOK_SECRET || 'MY_SUPER_SECRET_TOKEN_2026'
-  const webhookBaseUrl =
-    process.env.WEBHOOK_URL || 'https://alexis-vuadelle.com/webhook-payload.php'
-  const url = `${webhookBaseUrl}?token=${encodeURIComponent(secretToken)}`
+  const secretToken = process.env.WEBHOOK_SECRET
+  const webhookUrl = process.env.WEBHOOK_URL || 'https://alexis-vuadelle.com/webhook-payload.php'
+
+  if (!secretToken) {
+    logWebhook('WEBHOOK_SECRET non défini : appel HTTP ignoré, tentative du build local.')
+    triggerLocalBuildScriptFallback()
+    return
+  }
 
   try {
-    logWebhook(`Appel du webhook : ${webhookBaseUrl}`)
-    const res = await fetch(url, { signal: AbortSignal.timeout(10000) })
+    logWebhook(`Appel du webhook : ${webhookUrl}`)
+    // Token en en-tête (et non dans l'URL) pour qu'il n'apparaisse pas dans les logs d'accès
+    const res = await fetch(webhookUrl, {
+      headers: { 'X-Webhook-Token': secretToken },
+      signal: AbortSignal.timeout(10000),
+    })
     const bodyText = await res.text().catch(() => '')
     if (!res.ok) {
       logWebhook(
