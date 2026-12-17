@@ -45,6 +45,13 @@ for (const envCandidate of [
   }
 }
 
+const isProdRuntime =
+  process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build'
+if (!process.env.PAYLOAD_SECRET && isProdRuntime) {
+  // Sans ça, les sessions seraient signées avec une clé connue de tous
+  throw new Error('PAYLOAD_SECRET manquant dans le .env de production')
+}
+
 const databaseUri =
   process.env.DATABASE_URL ||
   process.env.DATABASE_URI ||
@@ -105,7 +112,7 @@ export default buildConfig({
       }),
     ],
   }),
-  secret: process.env.PAYLOAD_SECRET || 'fallback-secret-key',
+  secret: process.env.PAYLOAD_SECRET || 'dev-only-secret',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
