@@ -514,6 +514,8 @@ export interface HomePage {
   id: number;
   heroHeadline: string;
   heroDescription: string;
+  showAvailabilityBadge?: boolean | null;
+  availabilityBadge?: string | null;
   profilePicture?: (number | null) | Media;
   projectsTitle: string;
   projectsSubtitle: string;
@@ -629,6 +631,8 @@ export interface ProfileSelect<T extends boolean = true> {
 export interface HomePageSelect<T extends boolean = true> {
   heroHeadline?: T;
   heroDescription?: T;
+  showAvailabilityBadge?: T;
+  availabilityBadge?: T;
   profilePicture?: T;
   projectsTitle?: T;
   projectsSubtitle?: T;

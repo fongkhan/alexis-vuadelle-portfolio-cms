@@ -26,6 +26,28 @@ export const HomePage: GlobalConfig = {
         "Je suis développeur spécialisé dans la création d'applications web interactives et performantes, ainsi que dans le développement de projets personnels qui résolvent des problèmes concrets.",
     },
     {
+      type: 'row',
+      fields: [
+        {
+          name: 'showAvailabilityBadge',
+          label: 'Afficher le badge de disponibilité',
+          type: 'checkbox',
+          defaultValue: true,
+          admin: { width: '40%' },
+        },
+        {
+          name: 'availabilityBadge',
+          label: 'Texte du badge',
+          type: 'text',
+          defaultValue: 'Disponible pour des opportunités de freelance',
+          admin: {
+            width: '60%',
+            condition: (data) => data?.showAvailabilityBadge !== false,
+          },
+        },
+      ],
+    },
+    {
       name: 'profilePicture',
       type: 'upload',
       relationTo: 'media',
