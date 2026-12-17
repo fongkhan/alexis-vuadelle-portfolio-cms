@@ -1,0 +1,92 @@
+// ---- Tableau de bord d'accueil (src/components/admin/Dashboard.tsx) ----
+.pf-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+
+  a { text-decoration: none; }
+
+  &__hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1 60%, #0ea5e9);
+
+    h1 { margin: 0 0 0.4rem; color: inherit; }
+    p { margin: 0; opacity: 0.9; max-width: 60ch; }
+  }
+
+  &__site {
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    &:hover { background: rgba(255, 255, 255, 0.3); }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.2rem;
+    border-radius: 12px;
+    border: 1px solid var(--theme-elevation-100);
+    background: var(--theme-elevation-50);
+    color: var(--theme-text);
+    font-weight: 600;
+    transition: transform 0.15s, border-color 0.15s;
+    &:hover { transform: translateY(-2px); border-color: #8b5cf6; }
+  }
+
+  &__icon { font-size: 1.5rem; }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  &__panel {
+    padding: 1.2rem 1.4rem;
+    border-radius: 12px;
+    border: 1px solid var(--theme-elevation-100);
+
+    h3 { margin: 0 0 0.8rem; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--theme-elevation-50);
+      &:last-child { border-bottom: 0; }
+      > :last-child { margin-left: auto; }
+    }
+    p { margin: 0; word-break: break-word; }
+  }
+
+  &__tag {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    background: #8b5cf6;
+    color: #fff;
+  }
+
+  &__muted { color: var(--theme-elevation-500); }
+  &__error { color: var(--theme-error-500); }
+}
