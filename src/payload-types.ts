@@ -159,7 +159,10 @@ export interface User {
  */
 export interface Media {
   id: number;
-  alt: string;
+  /**
+   * Texte alternatif. Déduit du nom de fichier si vide.
+   */
+  alt?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -199,30 +202,35 @@ export interface Media {
   };
 }
 /**
+ * Seul le titre est obligatoire. Astuce : utilisez « Dupliquer » sur un projet existant pour aller plus vite.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
 export interface Project {
   id: number;
+  type: 'project' | 'mission';
   /**
-   * Lower numbers appear first (e.g., 1, 2, 3...)
+   * Ordre d’affichage (1 = en premier). Laissez vide : ajouté à la fin.
    */
   order?: number | null;
-  title: string;
-  slug: string;
-  featuredImage?: (number | null) | Media;
   /**
-   * Comment l'image doit s'afficher dans la carte du projet
+   * Généré depuis le titre si vide.
    */
-  imageDisplayMode?: ('cover' | 'contain') | null;
+  slug: string;
+  title: string;
+  client?: string | null;
+  period?: string | null;
+  /**
+   * 1-2 phrases affichées sur la carte et utilisées pour le SEO.
+   */
+  summary?: string | null;
   techStack?:
     | {
-        technology?: string | null;
+        technology: string;
         id?: string | null;
       }[]
     | null;
-  githubUrl?: string | null;
-  liveUrl?: string | null;
   content?: {
     root: {
       type: string;
@@ -238,6 +246,10 @@ export interface Project {
     };
     [k: string]: unknown;
   } | null;
+  featuredImage?: (number | null) | Media;
+  imageDisplayMode?: ('cover' | 'contain') | null;
+  liveUrl?: string | null;
+  githubUrl?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -367,26 +379,64 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
+  type?: T;
   order?: T;
-  title?: T;
   slug?: T;
-  featuredImage?: T;
-  imageDisplayMode?: T;
+  title?: T;
+  client?: T;
+  period?: T;
+  summary?: T;
   techStack?:
     | T
     | {
         technology?: T;
         id?: T;
       };
-  githubUrl?: T;
-  liveUrl?: T;
   content?: T;
+  featuredImage?: T;
+  imageDisplayMode?: T;
+  liveUrl?: T;
+  githubUrl?: T;
   meta?:
     | T
     | {
@@ -464,6 +514,8 @@ export interface HomePage {
   id: number;
   heroHeadline: string;
   heroDescription: string;
+  showAvailabilityBadge?: boolean | null;
+  availabilityBadge?: string | null;
   profilePicture?: (number | null) | Media;
   projectsTitle: string;
   projectsSubtitle: string;
@@ -579,6 +631,8 @@ export interface ProfileSelect<T extends boolean = true> {
 export interface HomePageSelect<T extends boolean = true> {
   heroHeadline?: T;
   heroDescription?: T;
+  showAvailabilityBadge?: T;
+  availabilityBadge?: T;
   profilePicture?: T;
   projectsTitle?: T;
   projectsSubtitle?: T;
