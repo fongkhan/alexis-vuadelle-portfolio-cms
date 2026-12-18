@@ -22,6 +22,8 @@ export const Projects: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'client', 'order', 'updatedAt'],
     listSearchableFields: ['title', 'client', 'summary'],
+    // Bouton « Aperçu » : page publiée (visible après le rebuild du site)
+    preview: (doc) => (doc?.slug ? `https://alexis-vuadelle.com/projects/${doc.slug}` : null),
     description:
       'Seul le titre est obligatoire. Astuce : utilisez « Dupliquer » sur un projet existant pour aller plus vite.',
   },
