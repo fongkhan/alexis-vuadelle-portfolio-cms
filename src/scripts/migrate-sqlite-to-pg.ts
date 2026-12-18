@@ -323,7 +323,9 @@ export async function runSyncAndMigrate(options = { requireSqlite: false }) {
   const sqlitePath =
     process.env.SQLITE_PATH || path.resolve(process.cwd(), 'payload.db')
 
-  if (!fs.existsSync(sqlitePath)) {
+  // `npm run migrate` ne touche qu'au schéma : réimporter payload.db écraserait
+  // les modifications faites depuis dans le CMS. Import = `npm run db:migrate-sqlite`.
+  if (!options.requireSqlite || !fs.existsSync(sqlitePath)) {
     if (options.requireSqlite) {
       console.warn(`⚠️ Fichier SQLite introuvable à l'emplacement : ${sqlitePath}`)
       console.warn(
