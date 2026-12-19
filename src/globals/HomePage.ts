@@ -53,15 +53,6 @@ export const HomePage: GlobalConfig = {
       relationTo: 'media',
     },
     {
-      name: 'favicon',
-      label: 'Favicon (icône de l’onglet)',
-      type: 'upload',
-      relationTo: 'media',
-      admin: {
-        description: 'Image carrée (SVG, PNG). Vide = icône par défaut du site.',
-      },
-    },
-    {
       name: 'projectsTitle',
       type: 'text',
       required: true,
