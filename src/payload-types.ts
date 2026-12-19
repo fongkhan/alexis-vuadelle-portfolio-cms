@@ -263,6 +263,24 @@ export interface Project {
   imageDisplayMode?: ('cover' | 'contain') | null;
   liveUrl?: string | null;
   githubUrl?: string | null;
+  titleEn?: string | null;
+  roleEn?: string | null;
+  summaryEn?: string | null;
+  contentEn?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -454,6 +472,10 @@ export interface ProjectsSelect<T extends boolean = true> {
   imageDisplayMode?: T;
   liveUrl?: T;
   githubUrl?: T;
+  titleEn?: T;
+  roleEn?: T;
+  summaryEn?: T;
+  contentEn?: T;
   meta?:
     | T
     | {
@@ -530,6 +552,7 @@ export interface Profile {
    * Affiche un lien « Dossier de compétences » sous les boutons.
    */
   skillsFile?: (number | null) | Media;
+  jobTitleEn?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -590,6 +613,13 @@ export interface HomePage {
    * Affiche une fine barre dégradée tout en haut de la fenêtre indiquant la progression du scroll.
    */
   enableScrollProgress?: boolean | null;
+  heroHeadlineEn?: string | null;
+  heroDescriptionEn?: string | null;
+  availabilityBadgeEn?: string | null;
+  projectsTitleEn?: string | null;
+  projectsSubtitleEn?: string | null;
+  contactTitleEn?: string | null;
+  contactTextEn?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -640,6 +670,23 @@ export interface AboutPage {
    * Voile blanc pour garantir la lisibilité du texte (0 = image pure, 100 = blanc complet).
    */
   backgroundOverlayOpacity?: number | null;
+  titleEn?: string | null;
+  subtitleEn?: string | null;
+  contentEn?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -667,6 +714,7 @@ export interface ProfileSelect<T extends boolean = true> {
   cvFile?: T;
   cvFileEn?: T;
   skillsFile?: T;
+  jobTitleEn?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -700,6 +748,13 @@ export interface HomePageSelect<T extends boolean = true> {
   animationPreset?: T;
   enableCardTilt?: T;
   enableScrollProgress?: T;
+  heroHeadlineEn?: T;
+  heroDescriptionEn?: T;
+  availabilityBadgeEn?: T;
+  projectsTitleEn?: T;
+  projectsSubtitleEn?: T;
+  contactTitleEn?: T;
+  contactTextEn?: T;
   meta?:
     | T
     | {
@@ -723,6 +778,9 @@ export interface AboutPageSelect<T extends boolean = true> {
   enableParallax?: T;
   parallaxRate?: T;
   backgroundOverlayOpacity?: T;
+  titleEn?: T;
+  subtitleEn?: T;
+  contentEn?: T;
   meta?:
     | T
     | {

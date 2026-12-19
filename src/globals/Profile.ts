@@ -1,5 +1,10 @@
 import type { GlobalConfig } from 'payload'
 import { triggerWebhook } from '../hooks/triggerWebhook'
+import { autoTranslateGlobal, englishFields, type TranslatedField } from '../i18n/autoTranslate'
+
+const TRANSLATED: TranslatedField[] = [
+  { name: 'jobTitle', label: 'Métier', type: 'text' },
+]
 
 export const Profile: GlobalConfig = {
   slug: 'profile',
@@ -7,6 +12,7 @@ export const Profile: GlobalConfig = {
     read: () => true,
   },
   hooks: {
+    beforeChange: [autoTranslateGlobal(TRANSLATED)],
     afterChange: [triggerWebhook],
   },
   fields: [
@@ -75,5 +81,6 @@ export const Profile: GlobalConfig = {
       relationTo: 'media',
       admin: { description: 'Affiche un lien « Dossier de compétences » sous les boutons.' },
     },
+    englishFields(TRANSLATED),
   ],
 }
