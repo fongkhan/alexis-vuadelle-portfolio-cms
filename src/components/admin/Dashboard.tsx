@@ -37,8 +37,15 @@ function greeting(): string {
 
 export async function Dashboard({ payload, user }: { payload: Payload; user?: TypedUser | null }) {
   const [projects, missions, recent] = await Promise.all([
-    payload.count({ collection: 'projects', where: { type: { not_equals: 'mission' } } }),
-    payload.count({ collection: 'projects', where: { type: { equals: 'mission' } } }),
+    // « en ligne » = non masqués
+    payload.count({
+      collection: 'projects',
+      where: { and: [{ type: { not_equals: 'mission' } }, { hidden: { not_equals: true } }] },
+    }),
+    payload.count({
+      collection: 'projects',
+      where: { and: [{ type: { equals: 'mission' } }, { hidden: { not_equals: true } }] },
+    }),
     payload.find({ collection: 'projects', sort: '-updatedAt', limit: 5, depth: 0 }),
   ]).catch(() => [{ totalDocs: 0 }, { totalDocs: 0 }, { docs: [] }] as const)
 
@@ -87,6 +94,7 @@ export async function Dashboard({ payload, user }: { payload: Payload; user?: Ty
                 <li key={p.id}>
                   <a href={`/admin/collections/projects/${p.id}`}>{p.title}</a>
                   {p.type === 'mission' && <span className="pf-dash__tag">Mission</span>}
+                  {p.hidden && <span className="pf-dash__tag pf-dash__tag--muted">Masqué</span>}
                   <span className="pf-dash__muted">
                     {new Date(p.updatedAt).toLocaleDateString('fr-FR')}
                   </span>
