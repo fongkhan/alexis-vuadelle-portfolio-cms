@@ -40,6 +40,16 @@ DEEPL_API_KEY=votre_cle_deepl   # optionnel : traduction FR -> EN automatique (d
 
 ---
 
+## Mise à jour rapide (après un merge)
+
+Une seule commande met à jour le CMS (code, dépendances, base, traductions, build, redémarrage) puis le site :
+
+```bash
+bash ~/repositories/alexis-vuadelle-portfolio-cms/deploy.sh
+```
+
+Le détail des étapes manuelles est ci-dessous.
+
 ## 3. Installer, Synchroniser la BDD et Builder le CMS
 
 Connectez-vous en SSH à votre serveur o2switch :
