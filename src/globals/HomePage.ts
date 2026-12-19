@@ -110,6 +110,38 @@ export const HomePage: GlobalConfig = {
           }),
         },
         {
+          label: 'Navigation',
+          fields: [
+            {
+              name: 'navLinks',
+              label: 'Liens supplémentaires du menu',
+              labels: { singular: 'Lien', plural: 'Liens' },
+              type: 'array',
+              admin: {
+                description:
+                  'Ajoutés au menu après « À propos » (sous-domaines, autres sites…). Les liens externes s’ouvrent dans un nouvel onglet.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'label', label: 'Texte', type: 'text', required: true, admin: { width: '40%' } },
+                    {
+                      name: 'url',
+                      label: 'Adresse',
+                      type: 'text',
+                      required: true,
+                      admin: { width: '60%', placeholder: 'https://blog.alexis-vuadelle.com' },
+                      validate: (v: string | null | undefined) =>
+                        !v || /^(https?:\/\/|\/|#|mailto:)/.test(v) || 'Doit commencer par https://, / ou #',
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Animations & Effets',
           fields: [
             {

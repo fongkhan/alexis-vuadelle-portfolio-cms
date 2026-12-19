@@ -54,12 +54,26 @@ export const Profile: GlobalConfig = {
     },
     {
       name: 'cvFile',
-      label: 'CV (PDF)',
+      label: 'CV en français (PDF)',
       type: 'upload',
       relationTo: 'media',
       admin: {
-        description: 'Uploadez votre CV au format PDF. Un bouton "Télécharger mon CV" apparaîtra sur la page d\'accueil.',
+        description: 'Affiche le bouton « Télécharger mon CV » sur la page d\'accueil.',
       },
+    },
+    {
+      name: 'cvFileEn',
+      label: 'CV en anglais (PDF)',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Affiche un lien « English CV » sous les boutons.' },
+    },
+    {
+      name: 'skillsFile',
+      label: 'Dossier de compétences (PDF)',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Affiche un lien « Dossier de compétences » sous les boutons.' },
     },
   ],
 }
