@@ -87,6 +87,8 @@
     color: #fff;
   }
 
+  &__tag--muted { background: var(--theme-elevation-400); }
+
   &__muted { color: var(--theme-elevation-500); }
   &__error { color: var(--theme-error-500); }
 }
