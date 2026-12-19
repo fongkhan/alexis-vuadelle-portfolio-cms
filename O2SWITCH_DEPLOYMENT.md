@@ -35,6 +35,7 @@ PAYLOAD_SECRET=votre_cle_secrete_hyper_longue_et_aleatoire
 PAYLOAD_PUBLIC_SERVER_URL=https://cms.alexis-vuadelle.com
 WEBHOOK_URL=https://alexis-vuadelle.com/webhook-payload.php
 WEBHOOK_SECRET=GENEREZ_UN_TOKEN_ALEATOIRE  # openssl rand -hex 32, identique à /home/fongkhan/.webhook_secret
+DEEPL_API_KEY=votre_cle_deepl   # optionnel : traduction FR -> EN automatique (deepl.com/pro-api)
 ```
 
 ---
