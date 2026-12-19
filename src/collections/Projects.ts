@@ -1,7 +1,15 @@
 import type { CollectionConfig } from 'payload'
 import { triggerWebhook } from '../hooks/triggerWebhook'
+import { autoTranslateCollection, englishFields, type TranslatedField } from '../i18n/autoTranslate'
 
 /** "Été 2024 – Café" -> "ete-2024-cafe" (accents normalisés, pas de tirets en bord) */
+const TRANSLATED: TranslatedField[] = [
+  { name: 'title', label: 'Titre', type: 'text' },
+  { name: 'role', label: 'Rôle', type: 'text' },
+  { name: 'summary', label: 'Résumé court', type: 'textarea' },
+  { name: 'content', label: 'Contenu', type: 'richText' },
+]
+
 export const slugify = (input: string): string =>
   input
     .normalize('NFD')
@@ -33,6 +41,7 @@ export const Projects: CollectionConfig = {
   },
   hooks: {
     beforeChange: [
+      autoTranslateCollection(TRANSLATED),
       // Nouveau projet sans ordre -> placé automatiquement en dernier
       async ({ data, operation, req }) => {
         if (operation !== 'create' || (data.order != null && data.order !== 0)) return data
@@ -188,5 +197,6 @@ export const Projects: CollectionConfig = {
         },
       ],
     },
+    englishFields(TRANSLATED),
   ],
 }

@@ -1,6 +1,17 @@
 import type { GlobalConfig } from 'payload'
 import { triggerWebhook } from '../hooks/triggerWebhook'
+import { autoTranslateGlobal, englishFields, type TranslatedField } from '../i18n/autoTranslate'
 import { createBackgroundParallaxFields } from '../fields/backgroundParallaxFields'
+
+const TRANSLATED: TranslatedField[] = [
+  { name: 'heroHeadline', label: 'Accroche', type: 'text' },
+  { name: 'heroDescription', label: 'Description', type: 'textarea' },
+  { name: 'availabilityBadge', label: 'Badge de disponibilité', type: 'text' },
+  { name: 'projectsTitle', label: 'Titre des projets', type: 'text' },
+  { name: 'projectsSubtitle', label: 'Sous-titre des projets', type: 'text' },
+  { name: 'contactTitle', label: 'Titre du contact', type: 'text' },
+  { name: 'contactText', label: 'Texte du contact', type: 'textarea' },
+]
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -9,6 +20,7 @@ export const HomePage: GlobalConfig = {
     read: () => true,
   },
   hooks: {
+    beforeChange: [autoTranslateGlobal(TRANSLATED)],
     afterChange: [triggerWebhook],
   },
   fields: [
@@ -110,6 +122,38 @@ export const HomePage: GlobalConfig = {
           }),
         },
         {
+          label: 'Navigation',
+          fields: [
+            {
+              name: 'navLinks',
+              label: 'Liens supplémentaires du menu',
+              labels: { singular: 'Lien', plural: 'Liens' },
+              type: 'array',
+              admin: {
+                description:
+                  'Ajoutés au menu après « À propos » (sous-domaines, autres sites…). Les liens externes s’ouvrent dans un nouvel onglet.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'label', label: 'Texte', type: 'text', required: true, admin: { width: '40%' } },
+                    {
+                      name: 'url',
+                      label: 'Adresse',
+                      type: 'text',
+                      required: true,
+                      admin: { width: '60%', placeholder: 'https://blog.alexis-vuadelle.com' },
+                      validate: (v: string | null | undefined) =>
+                        !v || /^(https?:\/\/|\/|#|mailto:)/.test(v) || 'Doit commencer par https://, / ou #',
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'Animations & Effets',
           fields: [
             {
@@ -164,5 +208,6 @@ export const HomePage: GlobalConfig = {
         },
       ],
     },
+    englishFields(TRANSLATED),
   ],
 }

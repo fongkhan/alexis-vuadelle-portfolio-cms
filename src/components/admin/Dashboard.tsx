@@ -36,7 +36,7 @@ function greeting(): string {
 }
 
 export async function Dashboard({ payload, user }: { payload: Payload; user?: TypedUser | null }) {
-  const [projects, missions, recent] = await Promise.all([
+  const [projects, missions, recent, untranslated] = await Promise.all([
     // « en ligne » = non masqués
     payload.count({
       collection: 'projects',
@@ -47,7 +47,18 @@ export async function Dashboard({ payload, user }: { payload: Payload; user?: Ty
       where: { and: [{ type: { equals: 'mission' } }, { hidden: { not_equals: true } }] },
     }),
     payload.find({ collection: 'projects', sort: '-updatedAt', limit: 5, depth: 0 }),
-  ]).catch(() => [{ totalDocs: 0 }, { totalDocs: 0 }, { docs: [] }] as const)
+    // Projets publiés sans titre anglais : la traduction DeepL n'a pas eu lieu
+    payload.count({
+      collection: 'projects',
+      where: {
+        and: [
+          { hidden: { not_equals: true } },
+          { or: [{ titleEn: { exists: false } }, { titleEn: { equals: '' } }] },
+        ],
+      },
+    }),
+  ]).catch(() => [{ totalDocs: 0 }, { totalDocs: 0 }, { docs: [] }, { totalDocs: 0 }] as const)
+  const hasDeepl = Boolean(process.env.DEEPL_API_KEY)
 
   const rebuild = lastRebuild()
   const rebuildFailed = rebuild ? /échec|erreur|error/i.test(rebuild) : false
@@ -108,6 +119,21 @@ export async function Dashboard({ payload, user }: { payload: Payload; user?: Ty
           <p className={rebuildFailed ? 'pf-dash__error' : 'pf-dash__muted'}>
             {rebuild ?? 'Aucun rebuild enregistré pour l’instant.'}
           </p>
+        </div>
+        <div className="pf-dash__panel">
+          <h3>Version anglaise</h3>
+          {!hasDeepl ? (
+            <p className="pf-dash__error">
+              Traduction automatique désactivée : ajoutez DEEPL_API_KEY dans le .env du CMS.
+            </p>
+          ) : untranslated.totalDocs > 0 ? (
+            <p className="pf-dash__error">
+              {untranslated.totalDocs} projet{untranslated.totalDocs > 1 ? 's' : ''} sans titre anglais. Lancez{' '}
+              <code>npm run translate:all</code> ou réenregistrez-les.
+            </p>
+          ) : (
+            <p className="pf-dash__muted">Traduction DeepL active, tous les projets ont leur version anglaise.</p>
+          )}
         </div>
       </section>
     </div>

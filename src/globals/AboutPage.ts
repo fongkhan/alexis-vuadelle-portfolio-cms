@@ -1,6 +1,13 @@
 import type { GlobalConfig } from 'payload'
 import { triggerWebhook } from '../hooks/triggerWebhook'
+import { autoTranslateGlobal, englishFields, type TranslatedField } from '../i18n/autoTranslate'
 import { createBackgroundParallaxFields } from '../fields/backgroundParallaxFields'
+
+const TRANSLATED: TranslatedField[] = [
+  { name: 'title', label: 'Titre', type: 'text' },
+  { name: 'subtitle', label: 'Sous-titre', type: 'text' },
+  { name: 'content', label: 'Contenu', type: 'richText' },
+]
 
 export const AboutPage: GlobalConfig = {
   slug: 'about-page',
@@ -9,6 +16,7 @@ export const AboutPage: GlobalConfig = {
     read: () => true,
   },
   hooks: {
+    beforeChange: [autoTranslateGlobal(TRANSLATED)],
     afterChange: [triggerWebhook],
   },
   fields: [
@@ -38,5 +46,6 @@ export const AboutPage: GlobalConfig = {
       opacityFieldName: 'backgroundOverlayOpacity',
       defaultOpacity: 60,
     }),
+    englishFields(TRANSLATED),
   ],
 }

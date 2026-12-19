@@ -191,6 +191,14 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    square?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
     hero?: {
       url?: string | null;
       width?: number | null;
@@ -263,6 +271,24 @@ export interface Project {
   imageDisplayMode?: ('cover' | 'contain') | null;
   liveUrl?: string | null;
   githubUrl?: string | null;
+  titleEn?: string | null;
+  roleEn?: string | null;
+  summaryEn?: string | null;
+  contentEn?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -415,6 +441,16 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
+        square?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
         hero?:
           | T
           | {
@@ -454,6 +490,10 @@ export interface ProjectsSelect<T extends boolean = true> {
   imageDisplayMode?: T;
   liveUrl?: T;
   githubUrl?: T;
+  titleEn?: T;
+  roleEn?: T;
+  summaryEn?: T;
+  contentEn?: T;
   meta?:
     | T
     | {
@@ -519,9 +559,18 @@ export interface Profile {
   twitchLink?: string | null;
   youtubeLink?: string | null;
   /**
-   * Uploadez votre CV au format PDF. Un bouton "Télécharger mon CV" apparaîtra sur la page d'accueil.
+   * Affiche le bouton « Télécharger mon CV » sur la page d'accueil.
    */
   cvFile?: (number | null) | Media;
+  /**
+   * Affiche un lien « English CV » sous les boutons.
+   */
+  cvFileEn?: (number | null) | Media;
+  /**
+   * Affiche un lien « Dossier de compétences » sous les boutons.
+   */
+  skillsFile?: (number | null) | Media;
+  jobTitleEn?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -561,6 +610,16 @@ export interface HomePage {
    */
   siteBackgroundOverlayOpacity?: number | null;
   /**
+   * Ajoutés au menu après « À propos » (sous-domaines, autres sites…). Les liens externes s’ouvrent dans un nouvel onglet.
+   */
+  navLinks?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Définit le style global des animations d'apparition des sections et des cartes sur le site.
    */
   animationPreset?: ('dynamic' | 'smooth' | 'playful' | 'minimal') | null;
@@ -572,6 +631,13 @@ export interface HomePage {
    * Affiche une fine barre dégradée tout en haut de la fenêtre indiquant la progression du scroll.
    */
   enableScrollProgress?: boolean | null;
+  heroHeadlineEn?: string | null;
+  heroDescriptionEn?: string | null;
+  availabilityBadgeEn?: string | null;
+  projectsTitleEn?: string | null;
+  projectsSubtitleEn?: string | null;
+  contactTitleEn?: string | null;
+  contactTextEn?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -622,6 +688,23 @@ export interface AboutPage {
    * Voile blanc pour garantir la lisibilité du texte (0 = image pure, 100 = blanc complet).
    */
   backgroundOverlayOpacity?: number | null;
+  titleEn?: string | null;
+  subtitleEn?: string | null;
+  contentEn?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -647,6 +730,9 @@ export interface ProfileSelect<T extends boolean = true> {
   twitchLink?: T;
   youtubeLink?: T;
   cvFile?: T;
+  cvFileEn?: T;
+  skillsFile?: T;
+  jobTitleEn?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -670,9 +756,23 @@ export interface HomePageSelect<T extends boolean = true> {
   siteEnableParallax?: T;
   siteParallaxRate?: T;
   siteBackgroundOverlayOpacity?: T;
+  navLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
   animationPreset?: T;
   enableCardTilt?: T;
   enableScrollProgress?: T;
+  heroHeadlineEn?: T;
+  heroDescriptionEn?: T;
+  availabilityBadgeEn?: T;
+  projectsTitleEn?: T;
+  projectsSubtitleEn?: T;
+  contactTitleEn?: T;
+  contactTextEn?: T;
   meta?:
     | T
     | {
@@ -696,6 +796,9 @@ export interface AboutPageSelect<T extends boolean = true> {
   enableParallax?: T;
   parallaxRate?: T;
   backgroundOverlayOpacity?: T;
+  titleEn?: T;
+  subtitleEn?: T;
+  contentEn?: T;
   meta?:
     | T
     | {

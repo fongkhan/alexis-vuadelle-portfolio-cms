@@ -1,5 +1,10 @@
 import type { GlobalConfig } from 'payload'
 import { triggerWebhook } from '../hooks/triggerWebhook'
+import { autoTranslateGlobal, englishFields, type TranslatedField } from '../i18n/autoTranslate'
+
+const TRANSLATED: TranslatedField[] = [
+  { name: 'jobTitle', label: 'Métier', type: 'text' },
+]
 
 export const Profile: GlobalConfig = {
   slug: 'profile',
@@ -7,6 +12,7 @@ export const Profile: GlobalConfig = {
     read: () => true,
   },
   hooks: {
+    beforeChange: [autoTranslateGlobal(TRANSLATED)],
     afterChange: [triggerWebhook],
   },
   fields: [
@@ -54,12 +60,27 @@ export const Profile: GlobalConfig = {
     },
     {
       name: 'cvFile',
-      label: 'CV (PDF)',
+      label: 'CV en français (PDF)',
       type: 'upload',
       relationTo: 'media',
       admin: {
-        description: 'Uploadez votre CV au format PDF. Un bouton "Télécharger mon CV" apparaîtra sur la page d\'accueil.',
+        description: 'Affiche le bouton « Télécharger mon CV » sur la page d\'accueil.',
       },
     },
+    {
+      name: 'cvFileEn',
+      label: 'CV en anglais (PDF)',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Affiche un lien « English CV » sous les boutons.' },
+    },
+    {
+      name: 'skillsFile',
+      label: 'Dossier de compétences (PDF)',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Affiche un lien « Dossier de compétences » sous les boutons.' },
+    },
+    englishFields(TRANSLATED),
   ],
 }

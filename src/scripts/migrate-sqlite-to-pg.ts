@@ -237,25 +237,28 @@ export async function runSyncAndMigrate(options = { requireSqlite: false }) {
     )
 
     console.log(`⚙️ Application de ${sqlStatementsUp.length} instruction(s) DDL...`)
-    for (let stmt of sqlStatementsUp) {
-      stmt = stmt.trim()
-      if (!stmt) continue
+    // 2 passes : les clés étrangères / index des colonnes ajoutées entre-temps
+    // (voir plus bas) échouent au 1er passage et sont créés au 2e. Avertissements au 2e seulement.
+    const applyDdl = async (warn: boolean) => {
+      for (let stmt of sqlStatementsUp) {
+        stmt = stmt.trim()
+        if (!stmt) continue
 
-      // Fallback for PostgreSQL < 9.4 where jsonb did not exist yet
-      if (pgVersionNum < 90400) {
-        stmt = stmt.replace(/\bjsonb\b/gi, 'json')
-      }
-
-      try {
-        await ddlClient.query(stmt)
-      } catch (err: unknown) {
-        const pgErr = getPgErrorInfo(err)
-        if (pgErr.code && IGNORABLE_PG_CODES.has(pgErr.code)) {
-          continue
+        // Fallback for PostgreSQL < 9.4 where jsonb did not exist yet
+        if (pgVersionNum < 90400) {
+          stmt = stmt.replace(/\bjsonb\b/gi, 'json')
         }
-        console.warn(`⚠️ Avertissement DDL (${pgErr.code || 'unknown'}) : ${pgErr.message}`)
+
+        try {
+          await ddlClient.query(stmt)
+        } catch (err: unknown) {
+          const pgErr = getPgErrorInfo(err)
+          if (!warn || (pgErr.code && IGNORABLE_PG_CODES.has(pgErr.code))) continue
+          console.warn(`⚠️ Avertissement DDL (${pgErr.code || 'unknown'}) : ${pgErr.message}`)
+        }
       }
     }
+    await applyDdl(false)
 
     // Also ensure any newly added columns on already-existing tables are created
     if (drizzleJsonAfter?.tables) {
@@ -300,6 +303,8 @@ export async function runSyncAndMigrate(options = { requireSqlite: false }) {
         }
       }
     }
+
+    await applyDdl(true)
 
     // Record dev migration marker in payload_migrations
     try {

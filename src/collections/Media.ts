@@ -57,6 +57,17 @@ export const Media: CollectionConfig = {
         },
       },
       {
+        // Photo de profil : carré léger au lieu du 1920 px
+        name: 'square',
+        width: 900,
+        height: 900,
+        position: 'centre',
+        formatOptions: {
+          format: 'webp',
+          options: { quality: 82 },
+        },
+      },
+      {
         name: 'hero',
         width: 1920,
         height: undefined,
