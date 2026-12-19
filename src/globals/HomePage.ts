@@ -65,6 +65,25 @@ export const HomePage: GlobalConfig = {
       defaultValue: 'Mes récents projets et réalisations.',
     },
     {
+      type: 'collapsible',
+      label: 'Section Contact',
+      fields: [
+        {
+          name: 'contactTitle',
+          label: 'Titre',
+          type: 'text',
+          defaultValue: 'Contactez-moi',
+        },
+        {
+          name: 'contactText',
+          label: 'Texte',
+          type: 'textarea',
+          defaultValue:
+            "Je suis actuellement disponible pour des projets freelance en one-shot. Je suis apte à vous conseiller sur vos projets et à vous aider à les réaliser. N'hésitez pas à me contacter.",
+        },
+      ],
+    },
+    {
       type: 'tabs',
       tabs: [
         {

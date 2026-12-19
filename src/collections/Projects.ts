@@ -20,7 +20,7 @@ export const Projects: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'type', 'client', 'order', 'updatedAt'],
+    defaultColumns: ['title', 'type', 'client', 'featured', 'hidden', 'order', 'updatedAt'],
     listSearchableFields: ['title', 'client', 'summary'],
     // Bouton « Aperçu » : page publiée (visible après le rebuild du site)
     preview: (doc) => (doc?.slug ? `https://alexis-vuadelle.com/projects/${doc.slug}` : null),
@@ -63,6 +63,20 @@ export const Projects: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     {
+      name: 'featured',
+      label: 'Mettre en avant',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { position: 'sidebar', description: 'Affiché en premier sur le site.' },
+    },
+    {
+      name: 'hidden',
+      label: 'Masquer du site',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { position: 'sidebar', description: 'Garde le projet dans le CMS sans le publier.' },
+    },
+    {
       name: 'order',
       type: 'number',
       admin: {
@@ -97,12 +111,18 @@ export const Projects: CollectionConfig = {
       type: 'row',
       admin: { condition: (data) => isMission(data) },
       fields: [
-        { name: 'client', type: 'text', admin: { width: '50%' } },
+        { name: 'client', type: 'text', admin: { width: '33%' } },
+        {
+          name: 'role',
+          label: 'Rôle',
+          type: 'text',
+          admin: { width: '33%', placeholder: 'ex : Lead dev' },
+        },
         {
           name: 'period',
           label: 'Période',
           type: 'text',
-          admin: { width: '50%', placeholder: 'ex : 2023 – 2024' },
+          admin: { width: '33%', placeholder: 'ex : 2023 – 2024' },
         },
       ],
     },
@@ -136,6 +156,14 @@ export const Projects: CollectionConfig = {
               name: 'featuredImage',
               type: 'upload',
               relationTo: 'media',
+            },
+            {
+              name: 'gallery',
+              label: 'Galerie',
+              type: 'upload',
+              relationTo: 'media',
+              hasMany: true,
+              admin: { description: 'Images supplémentaires affichées sur la page du projet.' },
             },
             {
               name: 'imageDisplayMode',

@@ -211,6 +211,14 @@ export interface Project {
   id: number;
   type: 'project' | 'mission';
   /**
+   * Affiché en premier sur le site.
+   */
+  featured?: boolean | null;
+  /**
+   * Garde le projet dans le CMS sans le publier.
+   */
+  hidden?: boolean | null;
+  /**
    * Ordre d’affichage (1 = en premier). Laissez vide : ajouté à la fin.
    */
   order?: number | null;
@@ -220,6 +228,7 @@ export interface Project {
   slug: string;
   title: string;
   client?: string | null;
+  role?: string | null;
   period?: string | null;
   /**
    * 1-2 phrases affichées sur la carte et utilisées pour le SEO.
@@ -247,6 +256,10 @@ export interface Project {
     [k: string]: unknown;
   } | null;
   featuredImage?: (number | null) | Media;
+  /**
+   * Images supplémentaires affichées sur la page du projet.
+   */
+  gallery?: (number | Media)[] | null;
   imageDisplayMode?: ('cover' | 'contain') | null;
   liveUrl?: string | null;
   githubUrl?: string | null;
@@ -420,10 +433,13 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   type?: T;
+  featured?: T;
+  hidden?: T;
   order?: T;
   slug?: T;
   title?: T;
   client?: T;
+  role?: T;
   period?: T;
   summary?: T;
   techStack?:
@@ -434,6 +450,7 @@ export interface ProjectsSelect<T extends boolean = true> {
       };
   content?: T;
   featuredImage?: T;
+  gallery?: T;
   imageDisplayMode?: T;
   liveUrl?: T;
   githubUrl?: T;
@@ -494,6 +511,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Profile {
   id: number;
   name: string;
+  jobTitle?: string | null;
+  location?: string | null;
   githubLink?: string | null;
   linkedinLink?: string | null;
   email?: string | null;
@@ -519,6 +538,8 @@ export interface HomePage {
   profilePicture?: (number | null) | Media;
   projectsTitle: string;
   projectsSubtitle: string;
+  contactTitle?: string | null;
+  contactText?: string | null;
   /**
    * Remplace les formes floues (blobs) par une image d'arrière-plan sur tout le site.
    */
@@ -614,6 +635,8 @@ export interface AboutPage {
  */
 export interface ProfileSelect<T extends boolean = true> {
   name?: T;
+  jobTitle?: T;
+  location?: T;
   githubLink?: T;
   linkedinLink?: T;
   email?: T;
@@ -636,6 +659,8 @@ export interface HomePageSelect<T extends boolean = true> {
   profilePicture?: T;
   projectsTitle?: T;
   projectsSubtitle?: T;
+  contactTitle?: T;
+  contactText?: T;
   siteBackgroundImage?: T;
   siteEnableParallax?: T;
   siteParallaxRate?: T;

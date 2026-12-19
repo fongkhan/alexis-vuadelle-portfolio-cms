@@ -16,6 +16,23 @@ export const Profile: GlobalConfig = {
       required: true,
     },
     {
+      type: 'row',
+      fields: [
+        {
+          name: 'jobTitle',
+          label: 'Métier',
+          type: 'text',
+          admin: { width: '50%', placeholder: 'ex : Développeur full-stack' },
+        },
+        {
+          name: 'location',
+          label: 'Ville',
+          type: 'text',
+          admin: { width: '50%', placeholder: 'ex : Lyon' },
+        },
+      ],
+    },
+    {
       name: 'githubLink',
       type: 'text',
     },
