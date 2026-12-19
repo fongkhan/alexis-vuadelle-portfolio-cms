@@ -536,6 +536,10 @@ export interface HomePage {
   showAvailabilityBadge?: boolean | null;
   availabilityBadge?: string | null;
   profilePicture?: (number | null) | Media;
+  /**
+   * Image carrée (SVG, PNG). Vide = icône par défaut du site.
+   */
+  favicon?: (number | null) | Media;
   projectsTitle: string;
   projectsSubtitle: string;
   contactTitle?: string | null;
@@ -657,6 +661,7 @@ export interface HomePageSelect<T extends boolean = true> {
   showAvailabilityBadge?: T;
   availabilityBadge?: T;
   profilePicture?: T;
+  favicon?: T;
   projectsTitle?: T;
   projectsSubtitle?: T;
   contactTitle?: T;
