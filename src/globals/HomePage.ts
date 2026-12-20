@@ -137,13 +137,14 @@ export const HomePage: GlobalConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'label', label: 'Texte', type: 'text', required: true, admin: { width: '40%' } },
+                    { name: 'label', label: 'Texte', type: 'text', required: true, admin: { width: '25%' } },
+                    { name: 'labelEn', label: 'Texte (EN)', type: 'text', admin: { width: '25%', placeholder: 'vide = même texte' } },
                     {
                       name: 'url',
                       label: 'Adresse',
                       type: 'text',
                       required: true,
-                      admin: { width: '60%', placeholder: 'https://blog.alexis-vuadelle.com' },
+                      admin: { width: '50%', placeholder: 'https://blog.alexis-vuadelle.com' },
                       validate: (v: string | null | undefined) =>
                         !v || /^(https?:\/\/|\/|#|mailto:)/.test(v) || 'Doit commencer par https://, / ou #',
                     },

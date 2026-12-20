@@ -615,6 +615,7 @@ export interface HomePage {
   navLinks?:
     | {
         label: string;
+        labelEn?: string | null;
         url: string;
         id?: string | null;
       }[]
@@ -760,6 +761,7 @@ export interface HomePageSelect<T extends boolean = true> {
     | T
     | {
         label?: T;
+        labelEn?: T;
         url?: T;
         id?: T;
       };
