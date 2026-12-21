@@ -2,8 +2,6 @@ import { spawn } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 
-let debounceTimer: ReturnType<typeof setTimeout> | null = null
-
 function logWebhook(message: string): void {
   const entry = `[${new Date().toISOString()}] ${message}\n`
   console.log(entry.trim())
@@ -76,14 +74,8 @@ export const triggerWebhook = async () => {
   if (process.env.DISABLE_WEBHOOK === 'true') {
     return
   }
-
-  // Debounce by 1.5s to avoid launching multiple concurrent Astro builds on rapid saves
-  if (debounceTimer) {
-    clearTimeout(debounceTimer)
-  }
-
-  debounceTimer = setTimeout(() => {
-    debounceTimer = null
-    void executeWebhook()
-  }, 1500)
+  // Appel immédiat (pas de setTimeout) : sur o2switch, LiteSpeed peut mettre le process
+  // en veille après la réponse et un timer ne partirait jamais. Les builds rapprochés
+  // sont mis en file par le verrou de build_astro.sh.
+  await executeWebhook()
 }
