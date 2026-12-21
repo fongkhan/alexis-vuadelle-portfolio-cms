@@ -65,6 +65,15 @@ export const HomePage: GlobalConfig = {
       relationTo: 'media',
     },
     {
+      name: 'logo',
+      label: 'Logo du menu',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'Remplace le texte « Prénom.dev » en haut du site. Format horizontal, fond transparent (SVG ou PNG). Vide = texte.',
+      },
+    },
+    {
       name: 'favicon',
       label: 'Favicon (icône de l’onglet)',
       type: 'upload',
