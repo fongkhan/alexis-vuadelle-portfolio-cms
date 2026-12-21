@@ -586,6 +586,10 @@ export interface HomePage {
   availabilityBadge?: string | null;
   profilePicture?: (number | null) | Media;
   /**
+   * Remplace le texte « Prénom.dev » en haut du site. Format horizontal, fond transparent (SVG ou PNG). Vide = texte.
+   */
+  logo?: (number | null) | Media;
+  /**
    * Image carrée (SVG, PNG). Vide = icône par défaut du site.
    */
   favicon?: (number | null) | Media;
@@ -748,6 +752,7 @@ export interface HomePageSelect<T extends boolean = true> {
   showAvailabilityBadge?: T;
   availabilityBadge?: T;
   profilePicture?: T;
+  logo?: T;
   favicon?: T;
   projectsTitle?: T;
   projectsSubtitle?: T;
